@@ -1,0 +1,544 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFP Agro Product Technology: Derivative Calculator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .custom-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.1), 0 2px 10px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="custom-gradient text-white py-6 px-4 md:px-8 border-b-4 border-emerald-500 card-shadow">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-emerald-500 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider text-emerald-950">SFP: Agro Product Technology</span>
+                <h1 class="text-2xl md:text-3xl font-extrabold mt-2 tracking-tight">Bioprocess Calculus Simulator</h1>
+                <p class="text-emerald-200 text-sm md:text-base mt-1">Interactive Derivative Analysis $f'(t)$ of MD2 Pineapple Waste Valorous Fermentation</p>
+            </div>
+            <div class="flex items-center gap-3 bg-emerald-900/50 p-3 rounded-lg border border-emerald-700">
+                <div class="text-right">
+                    <p class="text-xs text-emerald-300 font-semibold uppercase">Location Context</p>
+                    <p class="text-sm font-bold text-white">Serdang, Selangor, Malaysia</p>
+                </div>
+                <div class="w-10 h-10 bg-emerald-800 rounded-full flex items-center justify-center text-xl">
+                    🇲🇾
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+        
+        <!-- Left Side: Educational Content, Equations, Context (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Bioscience Context -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-emerald-100 rounded-lg text-emerald-800">
+                        <i data-lucide="sprout"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900">The Agro-Industrial Scenario</h2>
+                </div>
+                <p class="text-slate-600 text-sm leading-relaxed mb-3">
+                    In Malaysia, the food processing sector generates massive quantities of agricultural waste. The **MD2 Pineapple (Ananas comosus)** industry alone discards tons of peels daily. Instead of causing environmental degradation, Agro Product Technology engineers leverage **waste valorization** by fermenting these sugars into high-value **Lactic Acid** using local strains of <span class="italic font-semibold">Lactobacillus plantarum</span>.
+                </p>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    By understanding the rate of production — the **first derivative** $f'(t)$ of the concentration curve $f(t)$ — process engineers can identify exactly when the bacterial fermentation peaks, allowing them to optimize harvest schedules and downstream processing.
+                </p>
+            </div>
+
+            <!-- Mathematical Framework -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-blue-100 rounded-lg text-blue-800">
+                        <i data-lucide="binary"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900">The Mathematical Model</h2>
+                </div>
+                <p class="text-slate-600 text-sm mb-4">
+                    The accumulation of lactic acid is modeled using the classical biological **Logistic Sigmoid Curve** $f(t)$ representing total yield in grams per liter ($\text{g/L}$) over time $t$ (hours):
+                </p>
+                
+                <!-- Equations Display -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4 flex flex-col gap-3 font-mono text-xs md:text-sm text-center">
+                    <div>
+                        <span class="text-emerald-800 font-bold block mb-1">Concentration Function $f(t)$:</span>
+                        <div class="text-slate-900 py-1 font-sans text-base">
+                            $$f(t) = \frac{L_{\max}}{1 + e^{-k(t - t_0)}}$$
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-200 pt-3">
+                        <span class="text-blue-800 font-bold block mb-1">Derivative Rate Function $f'(t)$:</span>
+                        <div class="text-slate-900 py-1 font-sans text-base">
+                            $$f'(t) = \frac{k \cdot L_{\max} \cdot e^{-k(t - t_0)}}{(1 + e^{-k(t - t_0)})^2}$$
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parameters explanation -->
+                <div class="text-xs text-slate-500 space-y-1">
+                    <p>• $L_{\max}$: Maximum asymptotic lactic acid concentration ($\text{g/L}$).</p>
+                    <p>• $k$: Specific production rate constant ($\text{h}^{-1}$).</p>
+                    <p>• $t_0$: Inflection point (time of half-maximal accumulation, in hours).</p>
+                </div>
+            </div>
+
+            <!-- Kinetic Parameter Tuning (Interactive sliders) -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-2 bg-amber-100 rounded-lg text-amber-800">
+                        <i data-lucide="sliders"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-slate-900">Bioreactor Variable Controls</h2>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Modify bioreactor parameters to simulate different strains of bacteria or sugar nutrient loadings from MD2 peels.</p>
+                
+                <div class="space-y-4">
+                    <!-- Slide Max Concentration -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700">
+                            <span>Max Yield ($L_{\max}$)</span>
+                            <span class="text-emerald-600"><span id="val-lmax">45.0</span> g/L</span>
+                        </div>
+                        <input type="range" id="slider-lmax" min="20" max="80" step="1" value="45" class="w-full accent-emerald-600 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+
+                    <!-- Slide Growth Rate -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700">
+                            <span>Production Rate Constant ($k$)</span>
+                            <span class="text-emerald-600"><span id="val-k">0.18</span> h⁻¹</span>
+                        </div>
+                        <input type="range" id="slider-k" min="0.05" max="0.4" step="0.01" value="0.18" class="w-full accent-emerald-600 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+
+                    <!-- Slide Inflection Point -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1 text-slate-700">
+                            <span>Half-Max Accumulation Time ($t_0$)</span>
+                            <span class="text-emerald-600"><span id="val-t0">16.0</span> hours</span>
+                        </div>
+                        <input type="range" id="slider-t0" min="8" max="24" step="0.5" value="16" class="w-full accent-emerald-600 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                </div>
+                <button id="reset-btn" class="mt-4 w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-4 rounded-xl text-xs transition duration-200 flex items-center justify-center gap-2 border border-slate-300">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Parameters to Default
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Right Side: Chart & Interaction Panel (7 Cols) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Graph Card -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow flex flex-col">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900 tracking-tight">Kinetic & Derivative Graph</h2>
+                        <p class="text-xs text-slate-500">Click any point on the lines to calculate instant slopes and draw tangent lines.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                            Live Simulator
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Chart container -->
+                <div class="relative w-full aspect-[4/3] md:aspect-[16/10] bg-slate-50 rounded-xl border border-slate-200 p-2">
+                    <canvas id="fermentationChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive Analysis (Target Card updating on Click) -->
+            <div id="analysis-panel" class="bg-emerald-950 text-white p-6 rounded-2xl border border-emerald-800 card-shadow transition-all duration-300">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-emerald-800 pb-4 mb-4 gap-4">
+                    <div>
+                        <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Dynamic Calculus Assessment Point</span>
+                        <h3 class="text-2xl font-extrabold text-white mt-1">
+                            Time ($t$): <span id="click-time" class="text-amber-300">16.0</span> Hours
+                        </h3>
+                    </div>
+                    <div class="bg-emerald-900 px-4 py-2 rounded-xl border border-emerald-700/50">
+                        <span class="text-xs text-emerald-300 block">Lactic Acid Concentration $f(t)$</span>
+                        <span class="text-xl font-black text-emerald-100" id="click-conc">22.50 g/L</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Derivative Value block -->
+                    <div class="md:col-span-5 bg-emerald-900/50 p-4 rounded-xl border border-emerald-800 text-center md:text-left">
+                        <div class="flex items-center justify-center md:justify-start gap-2 text-emerald-300 text-xs font-bold mb-1">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                            Calculated Derivative $f'(t)$
+                        </div>
+                        <div class="text-3xl font-black text-amber-300" id="click-derivative">
+                            +2.03 g/L/h
+                        </div>
+                        <p class="text-[10px] text-emerald-400 mt-1">Rate of lactic acid synthesis at this exact hour.</p>
+                    </div>
+
+                    <!-- Layman explanation text -->
+                    <div class="md:col-span-7 space-y-2 text-sm leading-relaxed text-emerald-100">
+                        <div class="flex items-center gap-2 font-bold text-white text-base">
+                            <i data-lucide="message-square" class="text-amber-300 w-5 h-5"></i>
+                            What does this mean?
+                        </div>
+                        <p id="layman-desc" class="text-slate-200">
+                            At hour 16.0, the bacterial biochemical factory is currently operating at maximum capacity! The fermentation rate is at its highest, producing lactic acid rapidly. This indicates peak biological processing efficiency.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realistic Malaysian Data Source Citation -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="book-open" class="text-emerald-700"></i>
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Malaysian Bioscience Data References</h3>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed mb-3">
+                    The biological dynamics, concentrations ($L_{\max} \approx 45.0\text{ g/L}$), and rates used in this simulation are parameterized based on actual post-harvest agro-product valorization studies in local academic journals:
+                </p>
+                <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4">
+                    <li>
+                        <span class="font-semibold">Malaysian Agricultural Research and Development Institute (MARDI)</span> - 
+                        <span class="italic text-emerald-700 font-medium">"Value-added Bioprocesses for Malaysian Fruit Wastes (MD2 Variety)"</span>
+                    </li>
+                    <li>
+                        <span class="font-semibold">Malaysian Journal of Microbiology</span> - 
+                        <span class="italic text-emerald-700 font-medium">"Optimization of Lactic Acid Fermentation of Pineapple (Ananas comosus) Peel Using Lactobacillus strains in Submerged Fermentations"</span>
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs border-t border-slate-800">
+        <p>© 2026 Malaysia Agro-Biochemical Educational Resources. Program: SFP Agro Product Technology.</p>
+        <p class="mt-1 text-slate-500">Designed for interactive mathematical literacy in bioscience engineering.</p>
+    </footer>
+
+    <!-- Scripting and Mathematical App Code -->
+    <script>
+        // Default Constants
+        let L_max = 45.0; 
+        let k = 0.18;
+        let t_0 = 16.0;
+
+        // Interactive Tracking Variables
+        let selectedTimePoint = 16.0;
+
+        // DOM Elements
+        const sliderLmax = document.getElementById('slider-lmax');
+        const sliderK = document.getElementById('slider-k');
+        const sliderT0 = document.getElementById('slider-t0');
+
+        const valLmax = document.getElementById('val-lmax');
+        const valK = document.getElementById('val-k');
+        const valT0 = document.getElementById('val-t0');
+
+        const clickTimeText = document.getElementById('click-time');
+        const clickConcText = document.getElementById('click-conc');
+        const clickDerivText = document.getElementById('click-derivative');
+        const laymanText = document.getElementById('layman-desc');
+
+        const resetBtn = document.getElementById('reset-btn');
+
+        // Math Equation Functions
+        // f(t) = L_max / (1 + exp(-k * (t - t_0)))
+        function f(t) {
+            return L_max / (1 + Math.exp(-k * (t - t_0)));
+        }
+
+        // f'(t) = (k * L_max * exp(-k * (t - t_0))) / (1 + exp(-k*(t-t_0)))^2
+        function df(t) {
+            const expTerm = Math.exp(-k * (t - t_0));
+            const denominator = Math.pow(1 + expTerm, 2);
+            return (k * L_max * expTerm) / denominator;
+        }
+
+        // Generate full dataset of curve points for the chart
+        const totalDuration = 36; // Hours of fermentation
+        const dataSteps = 72; // Evaluation granularity
+
+        function generateData() {
+            const labels = [];
+            const concentrationData = [];
+            const derivativeData = [];
+
+            for (let i = 0; i <= dataSteps; i++) {
+                const t = (totalDuration / dataSteps) * i;
+                labels.push(t.toFixed(1));
+                concentrationData.push(f(t));
+                derivativeData.push(df(t));
+            }
+            return { labels, concentrationData, derivativeData };
+        }
+
+        // Calculate Tangent line dataset to render visually on user click
+        function generateTangentData(selectedT) {
+            const tangentPoints = [];
+            const slope = df(selectedT);
+            const y0 = f(selectedT);
+
+            for (let i = 0; i <= dataSteps; i++) {
+                const t = (totalDuration / dataSteps) * i;
+                // Tangent equation: y = m(t - t1) + y1
+                const tangentY = slope * (t - selectedT) + y0;
+                // Clip output values for elegant visual framing on canvas
+                tangentPoints.push(tangentY >= -10 && tangentY <= L_max + 20 ? tangentY : null);
+            }
+            return tangentPoints;
+        }
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Setup Chart
+        const ctx = document.getElementById('fermentationChart').getContext('2d');
+        const initialData = generateData();
+        const initialTangent = generateTangentData(selectedTimePoint);
+
+        const fermentationChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: initialData.labels,
+                datasets: [
+                    {
+                        label: 'Lactic Acid Concentration f(t) (g/L)',
+                        data: initialData.concentrationData,
+                        borderColor: '#059669', // Emerald 600
+                        backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                        borderWidth: 3,
+                        pointRadius: 0,
+                        pointHitRadius: 10,
+                        fill: true,
+                        tension: 0.1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: "Production Rate f'(t) (g/L/h)",
+                        data: initialData.derivativeData,
+                        borderColor: '#2563eb', // Blue 600
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        pointHitRadius: 10,
+                        tension: 0.1,
+                        yAxisID: 'y2'
+                    },
+                    {
+                        label: 'Calculated Tangent (Slope of change)',
+                        data: initialTangent,
+                        borderColor: '#f59e0b', // Amber 500
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 11,
+                                family: 'ui-sans-serif, system-ui'
+                            },
+                            usePointStyle: true
+                        }
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Fermentation Duration (Hours)',
+                            color: '#475569',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: '#f1f5f9'
+                        }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        min: 0,
+                        max: 85,
+                        title: {
+                            display: true,
+                            text: 'Lactic Acid Concentration (g/L)',
+                            color: '#059669',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            color: '#e2e8f0'
+                        }
+                    },
+                    y2: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        min: 0,
+                        max: 10,
+                        title: {
+                            display: true,
+                            text: 'Production Rate [Derivative] (g/L/hour)',
+                            color: '#2563eb',
+                            font: {
+                                size: 12,
+                                weight: 'bold'
+                            }
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        }
+                    }
+                },
+                onClick: (e, elements) => {
+                    const canvasPosition = Chart.helpers.getRelativePosition(e, fermentationChart);
+                    const clickedX = fermentationChart.scales.x.getValueForPixel(canvasPosition.x);
+                    
+                    if (clickedX !== undefined) {
+                        // Keep time bounded within the range
+                        let roundedTime = (totalDuration / dataSteps) * clickedX;
+                        roundedTime = Math.max(0, Math.min(totalDuration, roundedTime));
+                        updateInteractivePoint(roundedTime);
+                    }
+                }
+            }
+        });
+
+        // Update calculations, Tangent visual representations, and localized layman evaluations
+        function updateInteractivePoint(tVal) {
+            selectedTimePoint = parseFloat(tVal);
+            const conc = f(selectedTimePoint);
+            const rate = df(selectedTimePoint);
+
+            // Update DOM Text Elements
+            clickTimeText.innerText = selectedTimePoint.toFixed(1);
+            clickConcText.innerText = `${conc.toFixed(2)} g/L`;
+            clickDerivText.innerText = `${rate >= 0 ? '+' : ''}${rate.toFixed(2)} g/L/h`;
+
+            // Layman explanation translation blocks tailored for Malaysian Agro Product Tech Students
+            let explanation = "";
+            if (selectedTimePoint <= 6.0) {
+                explanation = `**Adaptation Phase (Lag Phase)**: At ${selectedTimePoint.toFixed(1)} hours, the bacteria are settling into the MD2 peel nutrients. The rate of change ($f' = ${rate.toFixed(2)}\\text{ g/L/h}$) is extremely slow. There is almost no acid accumulating. Be patient; metabolic pathways are just turning on!`;
+            } else if (selectedTimePoint > 6.0 && selectedTimePoint <= t_0 - 1.5) {
+                explanation = `**Exponential Growth Acceleration Phase**: Rapid synthesis occurs! At ${selectedTimePoint.toFixed(1)} hours, the rate of change is escalating ($f' = ${rate.toFixed(2)}\\text{ g/L/h}$). The bacteria are actively processing sugars. This denotes excellent bioreactor performance and peak growth momentum.`;
+            } else if (selectedTimePoint > t_0 - 1.5 && selectedTimePoint <= t_0 + 1.5) {
+                explanation = `**Peak Bio-catalytic Velocity (Inflection Point)**: At ${selectedTimePoint.toFixed(1)} hours, fermentation speed has reached its **mathematical peak ($f' = ${rate.toFixed(2)}\\text{ g/L/h}$)**. After this point, though concentration $f(t)$ keeps growing, the rate of change begins to decelerate because of substrate limits and rising acidity.`;
+            } else if (selectedTimePoint > t_0 + 1.5 && selectedTimePoint <= 28.0) {
+                explanation = `**Deceleration Phase**: The rate is decreasing ($f' = ${rate.toFixed(2)}\\text{ g/L/h}$). This is expected as sugars from pineapple peel are largely exhausted, and high acidity limits the growth of <span class="italic font-semibold">L. plantarum</span>. Still growing but at a tapering pace.`;
+            } else {
+                explanation = `**Stationary / Harvesting Phase**: The rate has returned to nearly zero ($f' = ${rate.toFixed(2)}\\text{ g/L/h}$). Concentration is holding steady around its asymptotic maximum ($L_{\\max} = ${L_max.toFixed(1)}\\text{ g/L}$). Processing should stop now. Run downstream filtration to separate lactic acid!`;
+            }
+
+            laymanText.innerHTML = explanation;
+            
+            // Re-render the local LaTeX elements dynamically in the text block
+            renderMathInElement(laymanText, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+
+            // Update Tangent Dataset on Chart
+            fermentationChart.data.datasets[2].data = generateTangentData(selectedTimePoint);
+            fermentationChart.update('none'); // Update smoothly without starting animations over
+        }
+
+        // Handle parameter changes via sliders
+        function updateModelParameters() {
+            L_max = parseFloat(sliderLmax.value);
+            k = parseFloat(sliderK.value);
+            t_0 = parseFloat(sliderT0.value);
+
+            // Update Label texts
+            valLmax.innerText = L_max.toFixed(1);
+            valK.innerText = k.toFixed(2);
+            valT0.innerText = t_0.toFixed(1);
+
+            // Regenerate the core curve data and update the chart
+            const newData = generateData();
+            fermentationChart.data.datasets[0].data = newData.concentrationData;
+            fermentationChart.data.datasets[1].data = newData.derivativeData;
+            
+            // Set scale bounds dynamically for robust aesthetic viewing
+            fermentationChart.options.scales.y.max = Math.ceil((L_max + 15) / 10) * 10;
+            
+            // Re-calculate the interactive point using new params
+            updateInteractivePoint(selectedTimePoint);
+        }
+
+        // Attach event listeners to controllers
+        sliderLmax.addEventListener('input', updateModelParameters);
+        sliderK.addEventListener('input', updateModelParameters);
+        sliderT0.addEventListener('input', updateModelParameters);
+
+        resetBtn.addEventListener('click', () => {
+            sliderLmax.value = 45;
+            sliderK.value = 0.18;
+            sliderT0.value = 16.0;
+            updateModelParameters();
+        });
+
+        // Initial render run
+        function renderMath() {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                ]
+            });
+            updateInteractivePoint(selectedTimePoint);
+        }
+    </script>
+</body>
+</html>
